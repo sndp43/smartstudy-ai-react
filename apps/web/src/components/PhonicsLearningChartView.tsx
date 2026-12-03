@@ -48,6 +48,22 @@ export default function PhonicsLearningChartView({
   // Full Screen Section Mode
   const [fullscreenSection, setFullscreenSection] = useState<string | null>(null);
   const [fullscreenFamilyFilter, setFullscreenFamilyFilter] = useState<string>("all");
+  // Full Screen Font Scale: "auto" (fluid clamp sizing), "comfortable" (+18%), "large" (+38%), "jumbo" (+65% for TV / big screens)
+  const [fullscreenFontScale, setFullscreenFontScale] = useState<"auto" | "comfortable" | "large" | "jumbo">(() => {
+    try {
+      const saved = localStorage.getItem("smartstudy_phonics_fs_font_scale");
+      if (saved && ["auto", "comfortable", "large", "jumbo"].includes(saved)) {
+        return saved as any;
+      }
+    } catch (e) {}
+    return "auto";
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("smartstudy_phonics_fs_font_scale", fullscreenFontScale);
+    } catch (e) {}
+  }, [fullscreenFontScale]);
 
   const isRecitingRef = useRef<boolean>(false);
   const reciteTimerRef = useRef<any>(null);
@@ -95,6 +111,20 @@ export default function PhonicsLearningChartView({
         const nextIdx = currIdx === -1 || currIdx >= vowelIds.length - 1 ? 0 : currIdx + 1;
         setFullscreenSection(vowelIds[nextIdx]);
         setFullscreenFamilyFilter("all");
+      } else if (e.key === "+" || e.key === "=") {
+        setFullscreenFontScale((prev) => {
+          if (prev === "auto") return "comfortable";
+          if (prev === "comfortable") return "large";
+          if (prev === "large") return "jumbo";
+          return "jumbo";
+        });
+      } else if (e.key === "-" || e.key === "_") {
+        setFullscreenFontScale((prev) => {
+          if (prev === "jumbo") return "large";
+          if (prev === "large") return "comfortable";
+          if (prev === "comfortable") return "auto";
+          return "auto";
+        });
       }
     };
 
@@ -893,6 +923,17 @@ export default function PhonicsLearningChartView({
           role="dialog"
           aria-modal="true"
           aria-label="Phonics Full Screen Mode"
+          data-font-scale={fullscreenFontScale}
+          style={{
+            ["--fs-user-scale" as any]:
+              fullscreenFontScale === "comfortable"
+                ? "1.18"
+                : fullscreenFontScale === "large"
+                ? "1.38"
+                : fullscreenFontScale === "jumbo"
+                ? "1.65"
+                : "1",
+          }}
         >
           {/* Full Screen Top Navigation & Control Ribbon */}
           <div
@@ -1026,6 +1067,43 @@ export default function PhonicsLearningChartView({
 
             {/* Right: Controls & Exit Full Screen */}
             <div className="phonics-fs-actions">
+              {/* Font Size Scaling Presets */}
+              <div className="phonics-fs-scale-group" title="Adjust text size to available space (Shortcut: + or - keys)">
+                <span className="fs-scale-title">Aa</span>
+                <button
+                  type="button"
+                  className={`phonics-fs-scale-btn ${fullscreenFontScale === "auto" ? "active" : ""}`}
+                  onClick={() => setFullscreenFontScale("auto")}
+                  title="Auto: Dynamic fluid sizing adopting to screen space"
+                >
+                  Auto
+                </button>
+                <button
+                  type="button"
+                  className={`phonics-fs-scale-btn ${fullscreenFontScale === "comfortable" ? "active" : ""}`}
+                  onClick={() => setFullscreenFontScale("comfortable")}
+                  title="Comfortable: +18% larger font"
+                >
+                  A+
+                </button>
+                <button
+                  type="button"
+                  className={`phonics-fs-scale-btn ${fullscreenFontScale === "large" ? "active" : ""}`}
+                  onClick={() => setFullscreenFontScale("large")}
+                  title="Large: +38% larger font"
+                >
+                  A++
+                </button>
+                <button
+                  type="button"
+                  className={`phonics-fs-scale-btn ${fullscreenFontScale === "jumbo" ? "active" : ""}`}
+                  onClick={() => setFullscreenFontScale("jumbo")}
+                  title="Jumbo: +65% extra large font for big screens & TV"
+                >
+                  A+++
+                </button>
+              </div>
+
               {/* Voice Engine Toggle */}
               <button
                 className="phonics-fs-control-pill"
@@ -1129,7 +1207,11 @@ export default function PhonicsLearningChartView({
                   <div
                     className="phonics-fs-columns-grid"
                     style={{
-                      gridTemplateColumns: `repeat(${familiesToRender.length}, minmax(130px, 1fr))`,
+                      gridTemplateColumns:
+                        familiesToRender.length === 1
+                          ? "1fr"
+                          : `repeat(${familiesToRender.length}, minmax(140px, 1fr))`,
+                      ["--col-count" as any]: familiesToRender.length,
                     }}
                   >
                     {familiesToRender.map((familyCol) => {

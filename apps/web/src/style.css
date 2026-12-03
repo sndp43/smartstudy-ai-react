@@ -8477,6 +8477,7 @@ header p {
 
 /* Fullscreen Overlay Container */
 .phonics-fullscreen-overlay {
+  --fs-user-scale: 1;
   position: fixed;
   top: 0;
   left: 0;
@@ -8509,8 +8510,8 @@ header p {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 24px;
-  gap: 16px;
+  padding: clamp(8px, 1.2vh, 16px) clamp(12px, 1.6vw, 24px);
+  gap: clamp(8px, 1.2vw, 18px);
   color: #ffffff;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
   flex-shrink: 0;
@@ -8521,24 +8522,25 @@ header p {
 .phonics-fs-brand-block {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: clamp(10px, 1.2vw, 16px);
   flex-shrink: 0;
 }
 
 .phonics-fs-vowel-badge {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
+  width: calc(clamp(44px, 3.8vw, 64px) * var(--fs-user-scale, 1));
+  height: calc(clamp(44px, 3.8vw, 64px) * var(--fs-user-scale, 1));
+  border-radius: clamp(10px, 1vw, 16px);
   background: #ffffff;
   color: #0f172a;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 28px;
+  font-size: calc(clamp(26px, 2.4vw, 38px) * var(--fs-user-scale, 1));
   font-weight: 900;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
   cursor: pointer;
   transition: transform 0.18s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  flex-shrink: 0;
 }
 
 .phonics-fs-vowel-badge:hover {
@@ -8552,7 +8554,7 @@ header p {
 
 .phonics-fs-title {
   margin: 0;
-  font-size: 20px;
+  font-size: calc(clamp(18px, 1.8vw, 26px) * var(--fs-user-scale, 1));
   font-weight: 900;
   letter-spacing: 0.5px;
   display: flex;
@@ -8561,17 +8563,17 @@ header p {
 }
 
 .phonics-fs-ipa-badge {
-  font-size: 13px;
+  font-size: calc(clamp(12px, 1.1vw, 15px) * var(--fs-user-scale, 1));
   font-weight: 800;
   background: rgba(255, 255, 255, 0.22);
-  padding: 3px 9px;
+  padding: clamp(3px, 0.4vh, 6px) clamp(8px, 0.8vw, 14px);
   border-radius: 10px;
   letter-spacing: normal;
 }
 
 .phonics-fs-sub {
   margin: 2px 0 0;
-  font-size: 12px;
+  font-size: calc(clamp(11.5px, 1vw, 14px) * var(--fs-user-scale, 1));
   opacity: 0.92;
   font-weight: 600;
 }
@@ -8579,7 +8581,7 @@ header p {
 .phonics-fs-sound-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: clamp(6px, 0.8vw, 10px);
   margin-left: 8px;
 }
 
@@ -8588,14 +8590,15 @@ header p {
   border: none;
   background: rgba(255, 255, 255, 0.2);
   color: #ffffff;
-  padding: 6px 13px;
+  padding: clamp(5px, 0.7vh, 8px) clamp(10px, 1vw, 15px);
   border-radius: 999px;
-  font-size: 12px;
+  font-size: calc(clamp(11.5px, 1vw, 14px) * var(--fs-user-scale, 1));
   font-weight: 800;
   cursor: pointer;
   border: 1px solid rgba(255, 255, 255, 0.35);
   transition: all 0.16s ease;
   backdrop-filter: blur(4px);
+  white-space: nowrap;
 }
 
 .phonics-fs-vowel-speak-btn:hover,
@@ -8609,9 +8612,9 @@ header p {
 .phonics-fs-section-switcher {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: clamp(4px, 0.6vw, 8px);
   background: rgba(0, 0, 0, 0.18);
-  padding: 4px 8px;
+  padding: 4px clamp(6px, 0.8vw, 10px);
   border-radius: 999px;
   backdrop-filter: blur(6px);
 }
@@ -8629,6 +8632,7 @@ header p {
   justify-content: center;
   cursor: pointer;
   transition: all 0.15s ease;
+  flex-shrink: 0;
 }
 
 .phonics-fs-nav-arrow:hover {
@@ -8645,16 +8649,17 @@ header p {
 
 .phonics-fs-vowel-pill {
   border: 1.5px solid transparent;
-  padding: 5px 12px;
+  padding: clamp(4px, 0.6vh, 8px) clamp(10px, 1vw, 16px);
   border-radius: 999px;
   cursor: pointer;
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 12px;
+  font-size: calc(clamp(12px, 1vw, 15px) * var(--fs-user-scale, 1));
   font-weight: 800;
   transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  white-space: nowrap;
 }
 
 .phonics-fs-vowel-pill.active {
@@ -8668,12 +8673,12 @@ header p {
 }
 
 .fs-pill-letter {
-  font-size: 14px;
+  font-size: calc(clamp(13px, 1.1vw, 17px) * var(--fs-user-scale, 1));
   font-weight: 900;
 }
 
 .fs-pill-sound {
-  font-size: 11px;
+  font-size: calc(clamp(10.5px, 0.9vw, 13px) * var(--fs-user-scale, 1));
   opacity: 0.9;
 }
 
@@ -8681,20 +8686,64 @@ header p {
 .phonics-fs-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: clamp(6px, 0.8vw, 10px);
   flex-shrink: 0;
+}
+
+/* Font Size Scaling Presets in Fullscreen */
+.phonics-fs-scale-group {
+  display: flex;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.22);
+  padding: 2px 5px;
+  border-radius: 999px;
+  gap: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(4px);
+}
+
+.fs-scale-title {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 0 4px;
+  opacity: 0.9;
+  color: #ffffff;
+}
+
+.phonics-fs-scale-btn {
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.phonics-fs-scale-btn.active {
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  font-weight: 900;
+}
+
+.phonics-fs-scale-btn:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.25);
 }
 
 .phonics-fs-control-pill {
   border: 1px solid rgba(255, 255, 255, 0.3);
   background: rgba(255, 255, 255, 0.15);
   color: #ffffff;
-  padding: 6px 12px;
+  padding: clamp(5px, 0.7vh, 8px) clamp(10px, 1vw, 15px);
   border-radius: 999px;
-  font-size: 11.5px;
+  font-size: calc(clamp(11px, 0.9vw, 13px) * var(--fs-user-scale, 1));
   font-weight: 800;
   cursor: pointer;
   transition: all 0.15s ease;
+  white-space: nowrap;
 }
 
 .phonics-fs-control-pill:hover {
@@ -8738,14 +8787,15 @@ header p {
   border: none;
   background: #ef4444;
   color: #ffffff;
-  padding: 8px 16px;
+  padding: clamp(6px, 0.8vh, 10px) clamp(12px, 1.2vw, 18px);
   border-radius: 999px;
-  font-size: 12.5px;
+  font-size: calc(clamp(12px, 1vw, 14px) * var(--fs-user-scale, 1));
   font-weight: 900;
   cursor: pointer;
   transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
   box-shadow: 0 4px 14px rgba(239, 68, 68, 0.35);
-  margin-left: 6px;
+  margin-left: 4px;
+  white-space: nowrap;
 }
 
 .phonics-fs-exit-btn:hover {
@@ -8758,8 +8808,8 @@ header p {
 .phonics-fs-subbar {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 24px;
+  gap: clamp(6px, 0.8vw, 10px);
+  padding: clamp(6px, 0.9vh, 10px) clamp(16px, 1.8vw, 28px);
   background: #ffffff;
   border-bottom: 1px solid #e2e8f0;
   overflow-x: auto;
@@ -8769,7 +8819,7 @@ header p {
 }
 
 .phonics-fs-filter-label {
-  font-size: 12.5px;
+  font-size: calc(clamp(12px, 1vw, 14.5px) * var(--fs-user-scale, 1));
   font-weight: 800;
   color: #475569;
   white-space: nowrap;
@@ -8779,9 +8829,9 @@ header p {
   border: 1.5px solid #cbd5e1;
   background: #f8fafc;
   color: #334155;
-  padding: 5px 14px;
+  padding: clamp(5px, 0.7vh, 8px) clamp(12px, 1.1vw, 18px);
   border-radius: 999px;
-  font-size: 12px;
+  font-size: calc(clamp(12px, 1vw, 15px) * var(--fs-user-scale, 1));
   font-weight: 800;
   cursor: pointer;
   white-space: nowrap;
@@ -8805,10 +8855,10 @@ header p {
   flex: 1;
   overflow-y: auto;
   overflow-x: auto;
-  padding: 20px 24px 130px;
+  padding: clamp(16px, 2vh, 26px) clamp(16px, 2vw, 28px) clamp(130px, 16vh, 170px);
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: clamp(18px, 2.2vh, 32px);
   scrollbar-width: thin;
   background: #f8fafc;
 }
@@ -8823,10 +8873,10 @@ header p {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 16px;
+  padding: clamp(8px, 1vh, 12px) clamp(14px, 1.4vw, 20px);
   border-radius: 12px;
   color: #ffffff;
-  font-size: 15px;
+  font-size: calc(clamp(15px, 1.4vw, 20px) * var(--fs-user-scale, 1));
   font-weight: 800;
 }
 
@@ -8834,9 +8884,9 @@ header p {
   border: none;
   background: rgba(255, 255, 255, 0.25);
   color: #ffffff;
-  padding: 4px 12px;
+  padding: 4px clamp(8px, 1vw, 14px);
   border-radius: 999px;
-  font-size: 11.5px;
+  font-size: calc(clamp(11.5px, 1vw, 14px) * var(--fs-user-scale, 1));
   font-weight: 800;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -8849,43 +8899,46 @@ header p {
 
 .phonics-fs-columns-grid {
   display: grid;
-  gap: 12px;
-  align-items: start;
+  gap: clamp(10px, 1.2vw, 18px);
+  align-items: stretch;
 }
 
-/* Family Column Card */
+/* Family Column Card with Container Queries */
 .phonics-fs-family-col {
+  container-type: inline-size;
+  container-name: familyCol;
   display: flex;
   flex-direction: column;
   background: #ffffff;
-  border-radius: 14px;
-  border: 1.5px solid #e2e8f0;
+  border-radius: clamp(12px, 1.2vw, 18px);
+  border: 2px solid #e2e8f0;
   overflow: hidden;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
   transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .phonics-fs-family-col:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
 }
 
 .phonics-fs-family-col.family-active {
   border-color: #f59e0b;
-  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+  box-shadow: 0 0 0 3.5px rgba(245, 158, 11, 0.28);
 }
 
 /* Family Column Header */
 .phonics-fs-family-header {
   border: none;
   outline: none;
-  padding: 10px 12px;
+  padding: clamp(9px, 1.3vh, 15px) clamp(10px, 1vw, 16px);
   color: #ffffff;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: space-between;
   transition: filter 0.15s ease;
+  gap: 8px;
 }
 
 .phonics-fs-family-header:hover {
@@ -8893,64 +8946,79 @@ header p {
 }
 
 .fs-family-name {
-  font-size: 17px;
+  font-size: calc(clamp(16px, 1.8vw, 26px) * var(--fs-user-scale, 1));
+  font-size: calc(clamp(16px, min(2.4vw, 10cqi), 28px) * var(--fs-user-scale, 1));
   font-weight: 900;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.5px;
 }
 
 .fs-family-badge {
-  background: rgba(0, 0, 0, 0.22);
-  padding: 2px 7px;
-  border-radius: 10px;
-  font-size: 11px;
+  background: rgba(0, 0, 0, 0.25);
+  padding: clamp(2px, 0.4vh, 5px) clamp(7px, 0.8vw, 11px);
+  border-radius: 999px;
+  font-size: calc(clamp(11px, 1.1vw, 15px) * var(--fs-user-scale, 1));
+  font-size: calc(clamp(11px, min(1.3vw, 5cqi), 15px) * var(--fs-user-scale, 1));
   font-weight: 800;
+  white-space: nowrap;
 }
 
-/* Words Container */
+/* Words Container: Adapts to vertical list or grid based on column width */
 .phonics-fs-words-container {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 8px;
+  gap: clamp(6px, 0.8vh, 10px);
+  padding: clamp(8px, 1vh, 14px);
+  flex: 1;
+}
+
+/* When a family column has ample horizontal space (e.g. filtered to 1-2 families or wide monitor) */
+@container familyCol (min-width: 440px) {
+  .phonics-fs-words-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
+    align-content: start;
+  }
 }
 
 /* Word Button Card (Large, high legibility for full-screen) */
 .phonics-fs-word-btn {
   position: relative;
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  border: 1.5px solid rgba(0, 0, 0, 0.08);
   outline: none;
-  padding: 12px 10px;
-  border-radius: 8px;
+  padding: clamp(10px, 1.4vh, 20px) clamp(8px, 1vw, 16px);
+  border-radius: clamp(10px, 1vw, 14px);
   cursor: pointer;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
-  min-height: 48px;
+  min-height: calc(clamp(56px, 7.5vh, 90px) * var(--fs-user-scale, 1));
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
 }
 
 .phonics-fs-word-btn:hover {
   transform: translateY(-3px) scale(1.04);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
   border-color: #0284c7;
   z-index: 2;
-  filter: brightness(0.97);
+  filter: brightness(0.96);
 }
 
 .phonics-fs-word-btn.active {
-  border: 2px solid #2563eb;
+  border: 2.5px solid #2563eb;
   background: #dbeafe !important;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.3);
-  transform: scale(1.06);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.32);
+  transform: scale(1.05);
   z-index: 3;
 }
 
 .phonics-fs-word-btn.reciting {
-  border: 2.5px solid #ea580c;
+  border: 3px solid #ea580c;
   background: #ffedd5 !important;
-  box-shadow: 0 0 0 4px rgba(234, 88, 12, 0.35);
-  transform: scale(1.08);
+  box-shadow: 0 0 0 5px rgba(234, 88, 12, 0.38);
+  transform: scale(1.07);
   animation: fsRecitingPulse 0.8s infinite alternate;
   z-index: 4;
 }
@@ -8965,31 +9033,44 @@ header p {
 }
 
 .phonics-fs-word-btn.search-match {
-  border: 2px solid #16a34a;
-  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.35);
+  border: 2.5px solid #16a34a;
+  box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.35);
 }
 
 .phonics-fs-word-main {
-  font-size: 20px;
+  /* Dynamic font-size adapting to available column space and viewport */
+  font-size: calc(clamp(24px, 2.4vw, 42px) * var(--fs-user-scale, 1));
+  font-size: calc(clamp(24px, min(3.2vw, 13cqi), 44px) * var(--fs-user-scale, 1));
   font-weight: 900;
   color: #0f172a;
-  letter-spacing: 0.5px;
-  font-family: system-ui, -apple-system, sans-serif;
-  line-height: 1.1;
+  letter-spacing: 1.2px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.15;
+  text-align: center;
+  transition: font-size 0.2s ease, transform 0.15s ease;
 }
 
 .phonics-fs-word-sub {
-  font-size: 11.5px;
-  font-weight: 700;
-  color: #64748b;
-  margin-top: 2px;
+  /* High-contrast Marathi phonetic pronunciation with dedicated pill */
+  font-size: calc(clamp(13px, 1.3vw, 20px) * var(--fs-user-scale, 1));
+  font-size: calc(clamp(13px, min(1.6vw, 7cqi), 22px) * var(--fs-user-scale, 1));
+  font-weight: 800;
+  color: #1e293b;
+  background: rgba(255, 255, 255, 0.88);
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  margin-top: clamp(4px, 0.6vh, 8px);
+  line-height: 1.25;
+  letter-spacing: 0.2px;
+  text-align: center;
 }
 
 .phonics-fs-star-indicator {
   position: absolute;
-  top: 2px;
-  right: 4px;
-  font-size: 12px;
+  top: clamp(3px, 0.5vh, 6px);
+  right: clamp(4px, 0.6vw, 8px);
+  font-size: calc(clamp(11px, 1.1vw, 15px) * var(--fs-user-scale, 1));
   color: #16a34a;
   font-weight: 800;
 }
@@ -8997,23 +9078,23 @@ header p {
 /* Floating Spotlight Card at Bottom of Full-Screen */
 .phonics-fs-spotlight-bar {
   position: fixed;
-  bottom: 18px;
+  bottom: clamp(10px, 1.8vh, 22px);
   left: 50%;
   transform: translateX(-50%);
-  width: min(94vw, 1120px);
+  width: min(95vw, 1200px);
   z-index: 20;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(14px);
-  border-radius: 20px;
-  border: 1.5px solid #e2e8f0;
-  border-left: 6px solid #e11d48;
-  padding: 14px 22px;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(16px);
+  border-radius: clamp(14px, 1.5vw, 22px);
+  border: 1.5px solid #cbd5e1;
+  border-left: 7px solid #e11d48;
+  padding: clamp(10px, 1.4vh, 18px) clamp(16px, 1.8vw, 26px);
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 16px;
-  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.18), 0 2px 8px rgba(0, 0, 0, 0.06);
+  gap: clamp(10px, 1.2vw, 18px);
+  box-shadow: 0 16px 42px rgba(15, 23, 42, 0.22), 0 2px 10px rgba(0, 0, 0, 0.08);
   animation: fsSpotlightSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -9031,31 +9112,31 @@ header p {
 .fs-spotlight-left {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: clamp(10px, 1.2vw, 18px);
   flex-wrap: wrap;
 }
 
 .fs-spotlight-word-badge {
-  padding: 8px 18px;
-  border-radius: 12px;
+  padding: clamp(6px, 1vh, 12px) clamp(14px, 1.6vw, 24px);
+  border-radius: clamp(10px, 1vw, 14px);
   color: #ffffff;
-  font-size: 26px;
+  font-size: calc(clamp(28px, 3.2vw, 48px) * var(--fs-user-scale, 1));
   font-weight: 900;
-  letter-spacing: 0.5px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  letter-spacing: 0.6px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
 }
 
 .fs-spotlight-phonics-breakdown {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: clamp(6px, 0.8vw, 12px);
   flex-wrap: wrap;
 }
 
 .fs-token {
-  font-size: 16px;
+  font-size: calc(clamp(16px, 1.8vw, 26px) * var(--fs-user-scale, 1));
   font-weight: 800;
-  padding: 5px 12px;
+  padding: clamp(5px, 0.8vh, 9px) clamp(10px, 1.2vw, 18px);
   border-radius: 8px;
 }
 
@@ -9067,7 +9148,7 @@ header p {
 
 .fs-plus-sign,
 .fs-arrow-sign {
-  font-size: 16px;
+  font-size: calc(clamp(16px, 1.8vw, 26px) * var(--fs-user-scale, 1));
   font-weight: 900;
   color: #94a3b8;
 }
@@ -9081,45 +9162,48 @@ header p {
 .fs-result-token {
   background: #dcfce7;
   color: #15803d;
-  border: 1.5px solid #86efac;
-  font-size: 18px;
+  border: 2px solid #86efac;
+  font-size: calc(clamp(18px, 2vw, 30px) * var(--fs-user-scale, 1));
 }
 
 .fs-marathi-meaning {
   background: #f3e8ff;
   color: #7e22ce;
-  font-size: 14px;
+  font-size: calc(clamp(15px, 1.6vw, 24px) * var(--fs-user-scale, 1));
   font-weight: 800;
-  padding: 4px 10px;
+  padding: clamp(4px, 0.6vh, 8px) clamp(10px, 1.1vw, 16px);
   border-radius: 8px;
-  border: 1px solid #e9d5ff;
+  border: 1.5px solid #e9d5ff;
 }
 
 .fs-spotlight-meta {
-  font-size: 12.5px;
+  font-size: calc(clamp(12px, 1.1vw, 15px) * var(--fs-user-scale, 1));
   color: #64748b;
+  font-weight: 600;
   width: 100%;
 }
 
 .fs-spotlight-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: clamp(8px, 1vw, 12px);
+  flex-wrap: wrap;
 }
 
 .fs-spotlight-act-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 9px 18px;
+  padding: clamp(8px, 1vh, 12px) clamp(13px, 1.3vw, 20px);
   border-radius: 999px;
-  font-size: 13px;
+  font-size: calc(clamp(12px, 1.1vw, 15.5px) * var(--fs-user-scale, 1));
   font-weight: 800;
   border: none;
   cursor: pointer;
   color: #ffffff;
   transition: all 0.16s ease;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  white-space: nowrap;
 }
 
 .fs-spotlight-act-btn:hover {
@@ -9151,7 +9235,7 @@ header p {
 }
 
 /* Responsive adjustments for Phonics Fullscreen */
-@media (max-width: 1024px) {
+@media (max-width: 1100px) {
   .phonics-fs-topbar {
     flex-wrap: wrap;
     padding: 10px 16px;
@@ -9171,18 +9255,18 @@ header p {
 
 @media (max-width: 768px) {
   .phonics-fs-title {
-    font-size: 17px;
+    font-size: 18px;
   }
   .phonics-fs-vowel-badge {
-    width: 38px;
-    height: 38px;
-    font-size: 22px;
+    width: 40px;
+    height: 40px;
+    font-size: 24px;
   }
   .phonics-fs-sound-actions {
     display: none;
   }
   .phonics-fs-word-main {
-    font-size: 17px;
+    font-size: 20px;
   }
   .phonics-fs-spotlight-bar {
     bottom: 8px;
@@ -9190,12 +9274,12 @@ header p {
     border-radius: 14px;
   }
   .fs-spotlight-word-badge {
-    font-size: 20px;
+    font-size: 22px;
     padding: 6px 12px;
   }
   .fs-spotlight-act-btn {
     padding: 7px 12px;
-    font-size: 11.5px;
+    font-size: 12px;
   }
 }
 
