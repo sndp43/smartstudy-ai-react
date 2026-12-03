@@ -394,6 +394,17 @@ const speak = (message: string) => {
 
 export default function App() {
   const [session, setSession] = useState<SavedAuth | null>(() => savedSession());
+
+  useEffect(() => {
+    try {
+      if (session) {
+        localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      } else {
+        localStorage.removeItem(SESSION_KEY);
+      }
+    } catch {}
+  }, [session]);
+
   const [loginRole, setLoginRole] = useState<UserRole>("student");
   const [authMode, setAuthMode] = useState<"login" | "register">("login");
   const [teacherEmail, setTeacherEmail] = useState("teacher@smartstudy.ai");
