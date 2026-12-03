@@ -83,3 +83,7 @@ apps/tv/android/build/
 apps/tv/ios/build/
 apps/tv/ios/Pods/
 
+# Local scratch & temporary files
+scratch/
+xl/
+
